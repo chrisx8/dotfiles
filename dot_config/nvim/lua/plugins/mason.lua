@@ -7,6 +7,7 @@ return {
     opts = {
       -- Make sure to use the names found in `:Mason`
       ensure_installed = {
+        "actionlint",
         "ansible-language-server",
         "bash-language-server",
         "lua-language-server",
@@ -16,6 +17,7 @@ return {
         "shellcheck",
         "shfmt",
         "stylua",
+        "tombi",
         "tree-sitter-cli",
         "ty",
         "uv",
