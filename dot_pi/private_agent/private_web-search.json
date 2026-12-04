@@ -1,0 +1,30 @@
+{
+  "provider": "all",
+  "queryRewriteModel": "openai/gpt-6.1-terra",
+  "summaryModel": "openai/gpt-6.1-terra",
+  "commands": {
+    "google-account": {
+      "enabled": false
+    }
+  },
+  "fetch": {
+    "allowedModes": ["readable", "raw"],
+    "defaultMode": "readable"
+  },
+  "fetchRouting": {
+    "allowRemoteHostedProviders": false,
+    "providers": ["http"]
+  },
+  "pdf": {
+    "provider": "unpdf"
+  },
+  "video": {
+    "enabled": false
+  },
+  "webSearch": {
+    "allowedProviders": ["openai", "ollama"]
+  },
+  "youtube": {
+    "enabled": false
+  }
+}

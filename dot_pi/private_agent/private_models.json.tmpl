@@ -1,5 +1,6 @@
 {
   "providers": {
+{{- if eq .chezmoi.os "linux" }}
     "lmstudio": {
       "baseUrl": "http://localhost:1234/v1",
       "api": "openai-completions",
@@ -30,37 +31,15 @@
         }
       ]
     },
+{{- else if eq .chezmoi.os "darwin" }}
     "omlx": {
       "baseUrl": "http://127.0.0.1:12345/v1",
       "api": "openai-completions",
       "authHeader": true,
       "models": [
         {
-          "id": "Inkling-2-Mini-oQ4e-mtp",
-          "name": "Inkling-2-Mini-oQ4e-mtp",
-          "input": ["text", "image"],
-          "contextWindow": 256000,
-          "maxTokens": 32768,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": "minimal",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "max": "max"
-          }
-        },
-        {
-          "id": "Qwen3.6-35B-A3B-oQ4e-mtp",
-          "name": "Qwen3.6-35B-A3B-oQ4e-mtp",
-          "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 32768
-        },
-        {
-          "id": "Qwen3.8-27B-oQ4e-mtp",
-          "name": "Qwen3.8-27B-oQ4e-mtp",
+          "id": "qwen/qwen3.8-27b",
+          "name": "qwen/qwen3.8-27b",
           "input": ["text", "image"],
           "contextWindow": 262144,
           "maxTokens": 32768,
@@ -84,8 +63,52 @@
               }
             }
           }
-        }
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "qwen/qwen4-35b-a3b",
+          "input": ["text", "image"],
+          "contextWindow": 256000,
+          "maxTokens": 32768,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": null,
+            "xhigh": "xhigh"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": { "$var": "thinking.enabled" },
+              "preserve_thinking": true,
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
+        },
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "name": "thinkingmachines/inkling-2-mini",
+          "input": ["text", "image"],
+          "contextWindow": 256000,
+          "maxTokens": 32768,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "max": "max"
+          }
+        },
       ]
     }
+{{- end }}
   }
 }

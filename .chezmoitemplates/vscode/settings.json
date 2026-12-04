@@ -75,6 +75,7 @@
   "vim.changeWordIncludesWhitespace": true,
   "vim.enableNeovim": true,
   "vim.useSystemClipboard": true,
+  "window.density.layout": "compact",
   "workbench.colorCustomizations": {
     "editorRuler.foreground": "#282828"
   },

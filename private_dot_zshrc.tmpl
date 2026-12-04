@@ -167,9 +167,10 @@ function venv {
 # Aliases
 alias loadenv='set -a; source .env; set +a'
 alias qr='qrencode -t utf8'
-
 {{ if eq .chezmoi.os "darwin" -}}
 # MacOS specific
+alias safepi='safehouse -- PI_CLIPBOARD_OSC52=1 pi'
+alias safepi-clip='safehouse --enable=clipboard pi'
 alias sha256sum='shasum -a 256'
 alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
 
