@@ -55,10 +55,7 @@ DISABLE_UNTRACKED_FILES_DIRTY="true"
 plugins=(
     colored-man-pages
     fzf
-    golang
     rust
-    tailscale
-    uv
     zsh-interactive-cd
 )
 
@@ -117,6 +114,7 @@ fi
 # Kubernetes
 if type kubecolor &> /dev/null; then
     alias k=kubecolor
+    compdef kubecolor=kubectl
 elif type kubectl &> /dev/null; then
     alias k=kubectl
 fi
@@ -173,6 +171,7 @@ alias safepi='safehouse -- PI_CLIPBOARD_OSC52=1 pi'
 alias safepi-clip='safehouse --enable=clipboard pi'
 alias sha256sum='shasum -a 256'
 alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
+compdef Tailscale=tailscale
 
 {{ end -}}
 
