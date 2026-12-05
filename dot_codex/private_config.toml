@@ -1,21 +1,21 @@
 approvals_reviewer = "auto_review"
-model = "gpt-6.2-sol"
+model = "gpt-6.2-astra"
 model_context_window = 1000000
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 personality = "pragmatic"
 plan_mode_reasoning_effort = "high"
 service_tier = "fast"
 
 [agents]
 enabled = true
-default_subagent_model = "gpt-6.1-terra"
+default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "high"
 
 [desktop]
 avatar-overlay-pet-visible = false
 composer-predictions-enabled = false
 confirm-before-close = "never"
-conversationDetailMode = "STEPS_PROSE"
+conversationDetailMode = "STEPS_COMMANDS"
 followUpQueueMode = "steer"
 open-link-in-target-preference = "external-browser"
 open-local-url-in-target-preference = "external-browser"
@@ -32,3 +32,4 @@ workspace_dependencies = false
 status_line = ["model-with-reasoning", "current-dir", "git-branch", "branch-changes", "approval-mode", "task-progress", "context-used", "total-input-tokens", "total-output-tokens"]
 status_line_use_colors = true
 screen_reader_detection_done = true
+sidebar_width_percent = 40
