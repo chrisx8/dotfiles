@@ -1,37 +1,6 @@
 {
   "providers": {
-{{- if eq .chezmoi.os "linux" }}
-    "lmstudio": {
-      "baseUrl": "http://localhost:1234/v1",
-      "api": "openai-completions",
-      "apiKey": "lm-studio",
-      "models": [
-        {
-          "id": "qwen/qwen3.6-35b-a3b",
-          "name": "qwen/qwen3.6-35b-a3b",
-          "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 32768
-        },
-        {
-          "id": "qwen/qwen3.8-27b",
-          "name": "qwen/qwen3.8-27b",
-          "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 32768,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": null,
-            "xhigh": "xhigh"
-          }
-        }
-      ]
-    },
-{{- else if eq .chezmoi.os "darwin" }}
+{{- if eq .chezmoi.os "darwin" }}
     "omlx": {
       "baseUrl": "http://127.0.0.1:12345/v1",
       "api": "openai-completions",

@@ -2,17 +2,9 @@
 {{- if eq .chezmoi.os "darwin" }}
   "defaultModel": "qwen/qwen4-35b-a3b",
   "defaultProvider": "omlx",
-{{- else if eq .chezmoi.os "linux" }}
-  "defaultModel": "qwen/qwen3.6-35b-a3b",
-  "defaultProvider": "lmstudio",
 {{- end }}
   "defaultThinkingLevel": "medium",
   "enableInstallTelemetry": false,
-  "enabledModels": [
-    "openai/gpt-6.*",
-    "qwen/*",
-    "thinkingmachines/*"
-  ],
   "packages": [
     "npm:@calesennett/pi-codex-fast",
     "npm:@narumitw/pi-plan-mode",
