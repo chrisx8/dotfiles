@@ -7,33 +7,6 @@
       "authHeader": true,
       "models": [
         {
-          "id": "qwen/qwen3.8-27b",
-          "name": "qwen/qwen3.8-27b",
-          "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 32768,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": null,
-            "xhigh": "xhigh"
-          },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" },
-              "preserve_thinking": true,
-              "reasoning_effort": {
-                "$var": "thinking.effort",
-                "omitWhenOff": true
-              }
-            }
-          }
-        },
-        {
           "id": "qwen/qwen4-35b-a3b",
           "name": "qwen/qwen4-35b-a3b",
           "input": ["text", "image"],
