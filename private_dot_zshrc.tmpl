@@ -85,7 +85,7 @@ export PATH="$HOME/.local/bin:$PATH"
 [ ! -f "$HOME/.cargo/env" ] || source "$HOME/.cargo/env"
 
 # direnv
-if type direnv &> /dev/null; then
+if type direnv &>/dev/null; then
     eval "$(direnv hook zsh)"
 fi
 
@@ -107,20 +107,20 @@ function gitrw {
 }
 
 # Golang
-if type go &> /dev/null; then
+if type go &>/dev/null; then
     export GOPROXY=direct
 fi
 
 # Kubernetes
-if type kubecolor &> /dev/null; then
+if type kubecolor &>/dev/null; then
     alias k=kubecolor
     compdef kubecolor=kubectl
-elif type kubectl &> /dev/null; then
+elif type kubectl &>/dev/null; then
     alias k=kubectl
 fi
 
 # Lima
-if type lima &> /dev/null; then
+if type lima &>/dev/null; then
     alias limastop='limactl stop "$LIMA_INSTANCE"'
     export LIMA_INSTANCE=fedora
     export LIMA_SHELL=zsh
@@ -132,10 +132,15 @@ if [ -d ~/.lmstudio ]; then
 fi
 
 # Neovim
-if type nvim &> /dev/null; then
+if type nvim &>/dev/null; then
     alias vi=nvim
     alias vim=nvim
     export EDITOR=nvim
+fi
+
+# Nix
+if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+    source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
 
 # oMLX
@@ -158,7 +163,7 @@ function venv {
         [ "$choice" = "y" ] || return 1
         uv venv .venv
     fi
-    echo "Activating venv"
+  echo "Activating venv"
     source .venv/bin/activate
 }
 
